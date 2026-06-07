@@ -1,0 +1,58 @@
+# Application services.
+services:
+
+  # PostgreSQL database service.
+  postgres:
+    image: postgres:17
+    container_name: stocks-postgres
+
+    # Restart container automatically.
+    restart: always
+
+    # Database configuration.
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: stocksdb
+
+    # Map host port to container port.
+    ports:
+      - "5433:5432"
+
+    # Persist data and initialize schema.
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+    # Verify database readiness.
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Go API service.
+  api:
+    build: .
+
+    container_name: stocks-api
+
+    # Restart container automatically.
+    restart: always
+
+    # Start after PostgreSQL is healthy.
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    # Expose API port.
+    ports:
+      - "8080:8080"
+
+    # Database connection string.
+    environment:
+      POSTGRES_URL: postgres://postgres:password@postgres:5432/stocksdb?sslmode=disable
+
+# Named volume for database storage.
+volumes:
+  postgres_data:

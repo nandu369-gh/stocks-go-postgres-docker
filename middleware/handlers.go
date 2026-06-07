@@ -13,7 +13,6 @@ import (
 	_ "github.com/lib/pq"
 
 	"github.com/gorilla/mux"
-	"github.com/joho/godotenv"
 )
 
 // API response payload.
@@ -25,11 +24,11 @@ type response struct {
 
 // Creates a PostgreSQL connection.
 func createConnection() *sql.DB {
-	err := godotenv.Load(".env")
+	/*err := godotenv.Load(".env")
 
 	if err != nil {
 		log.Fatal("Error loading .env file")
-	}
+	}*/
 
 	db, err := sql.Open("postgres", os.Getenv("POSTGRES_URL"))
 

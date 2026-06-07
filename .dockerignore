@@ -1,0 +1,14 @@
+# Git repository data.
+.git
+
+# Git ignore rules.
+.gitignore
+
+# Environment variables.
+.env
+
+# Project documentation.
+README.md
+
+# VS Code settings.
+.vscode
