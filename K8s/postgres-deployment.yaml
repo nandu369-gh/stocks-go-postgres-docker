@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: postgres   # Deployment name
+
+spec:
+  replicas: 1      # Single database pod
+
+  selector:
+    matchLabels:
+      app: postgres  # Select postgres pod
+
+  template:
+    metadata:
+      labels:
+        app: postgres  # Pod label
+
+    spec:
+      containers:
+        - name: postgres  # Container name
+
+          image: postgres:17  # PostgreSQL image
+
+          ports:
+            - containerPort: 5432  # Database port
+
+          env:
+            - name: POSTGRES_USER
+              value: postgres  # Database user
+
+            - name: POSTGRES_PASSWORD
+              value: password  # Database password
+
+            - name: POSTGRES_DB
+              value: stocksdb  # Database name
+
+          volumeMounts:
+            - name: postgres-storage
+              mountPath: /var/lib/postgresql/data  # Persist DB data
+      
+      volumes:
+        - name: postgres-storage  # Storage volume
+
+          persistentVolumeClaim:
+            claimName: postgres-pvc  # Use PVC for storage
