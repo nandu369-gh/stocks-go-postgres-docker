@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: stocks-api   # Service name
+
+spec:
+  type: NodePort     # Expose service externally
+
+  selector:
+    app: stocks-api  # Route traffic to app pods
+
+  ports:
+  - port: 8080       # Service port
+    targetPort: 8080 # Container port
+    nodePort: 30080  # External access port

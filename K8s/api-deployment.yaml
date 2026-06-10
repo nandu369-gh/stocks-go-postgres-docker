@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: stocks-api   # Deployment name
+
+spec:
+  replicas: 2        # Run 2 pod instances
+
+  selector:
+    matchLabels:
+      app: stocks-api  # Select app pods
+
+  template:
+    metadata:
+      labels:
+        app: stocks-api  # Pod label
+
+    spec:
+      containers:
+      - name: stocks-api   # Container name
+
+        image: nandu369doc/stocks-api:v1  # App image
+
+        ports:
+        - containerPort: 8080  # App port
+
+        env:
+        - name: POSTGRES_URL
+          value: postgres://postgres:password@postgres:5432/stocksdb?sslmode=disable  # DB connection
